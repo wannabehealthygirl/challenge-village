@@ -602,7 +602,7 @@ $('db').addEventListener('click',e=>{if(e.target.closest('[data-me]'))return rpA
 C.addEventListener('click',e=>{if(e.target.closest('[data-rp]'))report(cur.i)});
 function rpBtn(){const b=$('rb'),d=rpLast();let s='';try{s=localStorage.getItem('village-report-'+B.me)||''}catch(e){}const rp=d&&s<d,md=rp?'':mdDay();b.hidden=VW||!rp&&!md||D2.open||S.me!=B.me;b.dataset.md=md;if(!b.hidden){b.textContent=rp?`${dn(d)} 내 보고서가 나왔어요`:`${md==kst().toISOString().slice(0,10)?'오늘':dn(md)} 내 하루는 어땠나요?`;b.style.bottom=$('fb').hidden?'':'232px'}}
 $('rb').onclick=()=>$('rb').dataset.md?rpAsk($('rb').dataset.md,1):report();D2.addEventListener('close',()=>setTimeout(rpBtn,50));setInterval(rpBtn,5000);setTimeout(rpBtn,1000);
-apply(B);calc();render();list();head();fit();setTimeout(news,900);dueF();
+let old=0;const busyW=()=>D2.open||C.querySelector('details[open]')||document.activeElement?.matches?.('input,textarea'),fresh=()=>{if(old&&!document.hidden&&!busyW())location.reload()};document.addEventListener('visibilitychange',()=>{if(document.hidden)old=1;else fresh()});addEventListener('pageshow',e=>{if(e.persisted){old=1;fresh()}});D2.addEventListener('close',()=>setTimeout(()=>{if(!D2.open)fresh()},2500));apply(B);calc();render();list();head();fit();setTimeout(news,900);dueF();
 </script><div id="bt" role="status"><img src="icon-512.png" alt=""><p><b>다</b>이어트 <b>챌</b>린지 <b>마을</b>로</p><small>이동하는 중입니다</small></div><script>
 const U='https://mcycnzcevujpyatnvnyw.supabase.co',KEY='sb_publishable_S74Z9go9csMWHfp6bI6fzQ_8v0ohvGd';let B,TK=(location.hash.match(/^#t=([\w-]{20,40})$/)||[])[1];const VW=(location.hash.match(/^#v=([\w-]{10,40})$/)||[])[1];
 try{if(!VW)TK?localStorage.setItem('village-t',TK):TK=localStorage.getItem('village-t')}catch(e){}
